@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Tab Numberer",
-  "version": "1.0.0",
+  "name": "Tab Indexer",
+  "version": "1.0.1",
   "description": "Prefixes each tab title with its number so Cmd+1..9 is easier to use.",
   "permissions": ["tabs", "scripting"],
   "host_permissions": ["<all_urls>"],
@@ -9,6 +9,6 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Tab Numberer"
+    "default_title": "Tab Indexer"
   }
 }
