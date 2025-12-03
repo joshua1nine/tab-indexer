@@ -22,25 +22,26 @@ function injectedSetTitle(tabNumber) {
 
     // Store base title once (without any existing prefix)
     if (!sessionStorage.getItem(key)) {
-      const stripped = document.title.replace(/^\[\d+\]\s*/, "");
+      const stripped = document.title.replace(/^(\[\d+\]|\s*⌘\d+)\s*/, "");
       sessionStorage.setItem(key, stripped);
     }
 
     const baseTitle =
       sessionStorage.getItem(key) ||
-      document.title.replace(/^\[\d+\]\s*/, "");
+      document.title.replace(/^(\[\d+\]|\s*⌘\d+)\s*/, "");
 
     if (tabNumber && tabNumber >= 1 && tabNumber <= 9) {
-      document.title = `[${tabNumber}] ${baseTitle}`;
+      document.title = `⌘${tabNumber} ${baseTitle}`;
+      // If you prefer a space after the symbol: `⌘ ${tabNumber} ${baseTitle}`
     } else {
       // 10+ tabs: revert to base title (no prefix)
       document.title = baseTitle;
     }
   } catch (e) {
     // Fallback if sessionStorage is blocked
-    const stripped = document.title.replace(/^\[\d+\]\s*/, "");
+    const stripped = document.title.replace(/^(\[\d+\]|\s*⌘\d+)\s*/, "");
     if (tabNumber && tabNumber >= 1 && tabNumber <= 9) {
-      document.title = `[${tabNumber}] ${stripped}`;
+      document.title = `⌘${tabNumber} ${stripped}`;
     } else {
       document.title = stripped;
     }
