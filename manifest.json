@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Numberer",
+  "version": "1.0.0",
+  "description": "Prefixes each tab title with its number so Cmd+1..9 is easier to use.",
+  "permissions": ["tabs", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Tab Numberer"
+  }
+}
